@@ -1,4 +1,6 @@
 <script>
+	import { Search } from '@lucide/svelte';
+
 	import Button from "#lib/components/Button.svelte";
 
 	// import DisplayName from "#lib/components/DisplayName.svelte";
@@ -9,4 +11,8 @@
 <DisplayName />
 <RandomNumber /> -->
 
-<Button />
+{#snippet left()}
+	<Search />
+{/snippet}
+
+<Button { left }>tralala</Button>
