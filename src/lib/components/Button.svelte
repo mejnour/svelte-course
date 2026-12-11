@@ -1,12 +1,14 @@
 <script lang="ts">
 	import type { Snippet } from "svelte";
+    let isLeftHovered = $state(false);
 
     interface Props {
-        left?: Snippet;
-        children: Snippet;
+        left?: Snippet<[boolean]>;
+        right?: Snippet;
+        children: Snippet<[boolean]>;
     }
 
-    let { left, children }: Props = $props();
+    let { left, right, children }: Props = $props();
 </script>
 
 <!-- {#snippet sum(a: number, b: number)}
@@ -17,13 +19,32 @@
     <span>{a} + {b} = {@render bold(a + b)}</span>
 {/snippet} -->
 
+{isLeftHovered}
 <button>
     {#if left}
-        <div class="left-content">
-            {@render left()}
+        <div
+            role="presentation"
+            class="left-content"
+            onmouseenter={() => {
+                isLeftHovered = true;
+            }}
+            onmouseleave={() => {
+                isLeftHovered = false;
+            }}
+        >
+            {@render left(isLeftHovered)}
         </div>
     {/if}
-    {@render children()}
+    {@render children(isLeftHovered)}
+    {#if right}
+        <div 
+            role="presentation"
+            class="right-content"
+            
+        >
+            {@render right()}
+        </div>
+    {/if}
 </button>
 
 <!-- {@render sum(2,2)} -->
@@ -38,5 +59,14 @@
         font-weight: bold;
         border-radius: 5px;
         cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .left-content {
+        margin-inline-end: 10px;
+    }
+    .right-content {
+        margin-inline-start: 10px;
     }
 </style>
